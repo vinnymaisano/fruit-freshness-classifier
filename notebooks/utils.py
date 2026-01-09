@@ -35,8 +35,9 @@ def display_confusion_matrix(model, dataset, class_names, plot_title=""):
     plt.show()
     return cm
 
-def display_history(history, plot_title="", metrics=["accuracy", "loss"]):
+def display_history(history, plot_title=""):
     # Plot training & validation accuracy values
+    metrics = list(history.keys())
     num_rows = math.ceil(len(metrics) / 2)
     plt.figure(figsize=(12, 5*num_rows))
 
@@ -45,9 +46,11 @@ def display_history(history, plot_title="", metrics=["accuracy", "loss"]):
 
     i = 1
     for metric in metrics:
+        if "val" in metric:
+            continue
         plt.subplot(num_rows, 2, i)
-        plt.plot(history.history[metric], label=f"Train {metric}")
-        plt.plot(history.history[f"val_{metric}"], label=f"Val {metric}")
+        plt.plot(history[metric], label=metric)
+        plt.plot(history[f"val_{metric}"], label=f"val_{metric}")
         plt.title(f"Model {metric}")
         plt.xlabel('epoch')
         plt.ylabel(metric)
