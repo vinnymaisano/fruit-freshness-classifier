@@ -21,8 +21,8 @@ An automated end-to-end deep learning pipeline designed to classify the quality 
 
 ### 1. Data Engineering & ETL
 * **Sanitization:** Standardized diverse source imagery (PNG, WebP) into a uniform RGB JPEG format.
-* **Validation:** Implemented integrity checks using `PIL.load()` to automatically prune corrupt or truncated files.
-* **Dataset Partitioning:** Applied a stratified split to maintain class balance across Train (80%), Validation (10%), and Test (10%) sets.
+* **Validation:** Implemented integrity to automatically prune corrupt or truncated files.
+* **Dataset Partitioning:** Applied a stratified split to maintain class balance across Train (70%), Validation (15%), and Test (15%) sets.
 
 ### 2. Model Architecture
 The model leverages **MobileNetV2** pre-trained on ImageNet as a feature extractor, topped with a custom classification head:
@@ -35,7 +35,7 @@ The model leverages **MobileNetV2** pre-trained on ImageNet as a feature extract
 ### 3. Training Strategy
 * **Data Augmentation:** Integrated real-time horizontal flips, rotations, zoom, and brightness adjustments to minimize overfitting.
 * **Performance Optimization:** Utilized `tf.data.AUTOTUNE`, caching, and prefetching to maximize hardware efficiency.
-* **Callbacks:** Employed `EarlyStopping` and `ReduceLROnPlateau` to ensure optimal convergence.
+* **Callbacks:** Employed `ModelCheckpoint` to save the best model weights after each iteration of the training loop.
 
 ## 📊 Results
 The model effectively classifies fruit into six distinct categories:
