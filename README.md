@@ -2,22 +2,22 @@
 
 An automated end-to-end deep learning pipeline designed to classify the quality of fruit imagery. This project utilizes transfer learning with **MobileNetV2** to distinguish between fresh and rotten varieties across six categories with high precision.
 
-## 🚀 Performance Summary
+## Performance Summary
 * **Accuracy:** 95.6%
 * **Precision:** 96.7%
 * **Recall:** 95.6%
 
-## 🛠️ Technical Stack
+## Technical Stack
 * **Frameworks:** TensorFlow, Keras
 * **Architecture:** MobileNetV2 (Transfer Learning)
 * **Data Processing:** PIL (Pillow), Scikit-learn, split-folders
 * **Visualization:** Matplotlib, Seaborn
 
-## 📂 Project Structure
+## Project Structure
 * `01_data_prep.ipynb`: Data cleaning, image validation, and stratified dataset splitting.
 * `02_model_training.ipynb`: Model architecture definition, training, and evaluation.
 
-## 🏗️ Methodology
+## Methodology
 
 ### 1. Data Engineering & ETL
 * **Sanitization:** Standardized diverse source imagery (PNG, WebP) into a uniform RGB JPEG format.
@@ -37,7 +37,7 @@ The model leverages **MobileNetV2** pre-trained on ImageNet as a feature extract
 * **Performance Optimization:** Utilized `tf.data.AUTOTUNE`, caching, and prefetching to maximize hardware efficiency.
 * **Callbacks:** Employed `ModelCheckpoint` to save the best model weights after each iteration of the training loop.
 
-## 📊 Results
+## Results
 The model effectively classifies fruit into six distinct categories:
 * `apple_fresh`, `apple_rotten`
 * `banana_fresh`, `banana_rotten`
@@ -45,7 +45,7 @@ The model effectively classifies fruit into six distinct categories:
 
 
 
-## ⚙️ Installation & Usage
+## Installation & Usage
 1. Clone the repository.
 2. Install dependencies: 
    ```bash
